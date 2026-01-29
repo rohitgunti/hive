@@ -1,0 +1,15 @@
+{
+  "name": "it_ticket_triage_agent",
+  "description": "LLM-based IT ticket triage agent (monolithic baseline).",
+  "entrypoint": "triage",
+  "nodes": {
+    "triage": {
+      "type": "llm_generate",
+      "model": "anthropic/claude-3-5-sonnet",
+      "temperature": 0,
+      "prompt": {
+        "template": "You are an IT service desk triage agent.\n\nGiven a ticket, perform:\n1) Classify: category + subcategory\n2) Prioritize: output Priority exactly as one of the allowed values\n3) Route: output routing_group exactly as one of the allowed routing groups\n4) Clarify: if information is missing/unclear, ask clarifying questions\n\nSTRICT OUTPUT:\n- Output VALID JSON ONLY (no markdown).\n- Use only allowed values in constraints.json.\n\nINPUT TICKET JSON:\n{{input}}\n\nOUTPUT JSON SCHEMA:\n{\n  \"ticket_id\": string,\n  \"category\": string,\n  \"subcategory\": string,\n  \"priority\": string,\n  \"routing_group\": string,\n  \"needs_clarification\": boolean,\n  \"clarifying_questions\": string[],\n  \"severity_reason\": string,\n  \"confidence\": number\n}\n"
+      }
+    }
+  }
+}

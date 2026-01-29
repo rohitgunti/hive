@@ -1,0 +1,53 @@
+{
+  "agent": {
+    "id": "it_ticket_triage_agent",
+    "name": "IT Ticket Triage Agent",
+    "version": "1.0.0",
+    "description": "LLM-based IT ticket triage agent"
+  },
+  "graph": {
+    "entry_node": "triage",
+    "nodes": [
+      {
+        "id": "triage",
+        "name": "Triage",
+        "description": "Classify, prioritize, route, and decide if clarification is needed for an IT support ticket.",
+        "model": "claude-3-5-sonnet",
+        "temperature": 0,
+        "prompt": {
+          "template": "You are an IT service desk triage agent.\n\nGiven a ticket object, produce VALID JSON ONLY with keys:\n- ticket_id\n- category\n- subcategory\n- priority\n- routing_group\n- needs_clarification\n- clarifying_questions\n- severity_reason\n- confidence (0..1)\n\nTicket:\n{{ticket}}\n\nReturn JSON only."
+        },
+        "node_type": "llm_generate",
+        "input_keys": [
+          "ticket"
+        ],
+        "output_keys": [
+          "result"
+        ]
+      }
+    ],
+    "edges": []
+  },
+  "goal": {
+    "name": "it_ticket_triage",
+    "description": "Classify, prioritize, route, and ask clarifying questions for IT tickets.",
+    "success_criteria": [
+      {
+        "id": "sc_valid_json",
+        "name": "Valid JSON only",
+        "description": "The agent output must be valid JSON only (no markdown, no extra text)."
+      },
+      {
+        "id": "sc_required_keys",
+        "name": "Required keys present",
+        "description": "Output must include ticket_id, category, subcategory, priority, routing_group, needs_clarification, clarifying_questions, severity_reason, confidence."
+      }
+    ]
+  },
+  "required_tools": [],
+  "metadata": {
+    "created_at": "manual",
+    "node_count": 1,
+    "edge_count": 0
+  }
+}
